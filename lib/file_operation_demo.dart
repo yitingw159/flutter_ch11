@@ -191,7 +191,7 @@ class _FileOperationDemoState extends State<FileOperationDemo> {
 
   Widget _buildCounterCard() {
     return Card(
-      color: Colors.deepPurple.withValues(alpha: 0.3),
+      color: Colors.deepPurple.withOpacity(0.3),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(

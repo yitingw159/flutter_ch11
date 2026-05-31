@@ -114,8 +114,8 @@ class _WebSocketDemoState extends State<WebSocketDemo> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       color: _connected
-          ? Colors.green.withValues(alpha: 0.2)
-          : Colors.red.withValues(alpha: 0.2),
+          ? Colors.green.withOpacity(0.2)
+          : Colors.red.withOpacity(0.2),
       child: Row(
         children: [
           Container(
@@ -151,7 +151,10 @@ class _WebSocketDemoState extends State<WebSocketDemo> {
           final msg = _messages[index];
           final isSent = msg.startsWith('📤');
           final isReceived = msg.startsWith('📥');
-          final isSystem = msg.startsWith('🔌') || msg.startsWith('✅') || msg.startsWith('❌');
+          final isSystem =
+              msg.startsWith('🔌') ||
+              msg.startsWith('✅') ||
+              msg.startsWith('❌');
 
           return Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -159,10 +162,10 @@ class _WebSocketDemoState extends State<WebSocketDemo> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: isSent
-                    ? Colors.blue.withValues(alpha: 0.2)
+                    ? Colors.blue.withOpacity(0.2)
                     : isReceived
-                        ? Colors.green.withValues(alpha: 0.2)
-                        : Colors.grey.withValues(alpha: 0.2),
+                    ? Colors.green.withOpacity(0.2)
+                    : Colors.grey.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(

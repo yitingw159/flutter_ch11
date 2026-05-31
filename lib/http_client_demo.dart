@@ -104,9 +104,12 @@ class _HttpClientDemoState extends State<HttpClientDemo> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
-                  color: Colors.teal.withValues(alpha: 0.3),
+                  color: Colors.teal.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: const Text('GET', style: TextStyle(color: Colors.teal)),
@@ -147,8 +150,8 @@ class _HttpClientDemoState extends State<HttpClientDemo> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       color: _statusCode == 200
-          ? Colors.green.withValues(alpha: 0.2)
-          : Colors.red.withValues(alpha: 0.2),
+          ? Colors.green.withOpacity(0.2)
+          : Colors.red.withOpacity(0.2),
       child: Row(
         children: [
           Icon(
@@ -180,10 +183,7 @@ class _HttpClientDemoState extends State<HttpClientDemo> {
           children: [
             Icon(Icons.http, size: 64, color: Colors.grey[600]),
             const SizedBox(height: 16),
-            Text(
-              '点击"发送请求"获取数据',
-              style: TextStyle(color: Colors.grey[500]),
-            ),
+            Text('点击"发送请求"获取数据', style: TextStyle(color: Colors.grey[500])),
           ],
         ),
       );

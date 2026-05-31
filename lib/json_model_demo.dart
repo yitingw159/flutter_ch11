@@ -34,7 +34,9 @@ class _JsonModelDemoState extends State<JsonModelDemo> {
       final Map<String, dynamic> jsonMap = json.decode(_jsonString);
       _user = User.fromJson(jsonMap);
       setState(() {
-        _outputJson = const JsonEncoder.withIndent('  ').convert(_user.toJson());
+        _outputJson = const JsonEncoder.withIndent(
+          '  ',
+        ).convert(_user.toJson());
       });
     } catch (e) {
       setState(() {
@@ -74,7 +76,7 @@ class _JsonModelDemoState extends State<JsonModelDemo> {
 
   Widget _buildInfoCard() {
     return Card(
-      color: Colors.purple.withValues(alpha: 0.2),
+      color: Colors.purple.withOpacity(0.2),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -122,10 +124,7 @@ class _JsonModelDemoState extends State<JsonModelDemo> {
                 const SizedBox(width: 8),
                 Text(
                   title,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: color,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.bold, color: color),
                 ),
               ],
             ),
@@ -160,7 +159,7 @@ class _JsonModelDemoState extends State<JsonModelDemo> {
 
   Widget _buildModelCard() {
     return Card(
-      color: Colors.orange.withValues(alpha: 0.2),
+      color: Colors.orange.withOpacity(0.2),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -267,9 +266,6 @@ class Address {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'city': city,
-      'street': street,
-    };
+    return {'city': city, 'street': street};
   }
 }
